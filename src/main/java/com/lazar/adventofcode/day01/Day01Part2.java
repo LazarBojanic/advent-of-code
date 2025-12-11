@@ -7,7 +7,7 @@ import java.io.File;
 import java.nio.file.Files;
 import java.util.List;
 
-public class Day1Part2 implements App {
+public class Day01Part2 implements App {
 	private File file;
 	private int startNum = 50;
 	private int size = 100;
@@ -16,7 +16,7 @@ public class Day1Part2 implements App {
 
 	@Override
 	public void run() throws Exception {
-		file = Util.loadFileFromResources("day1.txt");
+		file = Util.loadFileFromResources("day01.txt");
 		List<String> lines = Files.readAllLines(file.toPath());
 		currentNum = startNum;
 		for (String line : lines) {

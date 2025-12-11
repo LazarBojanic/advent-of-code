@@ -1,4 +1,10 @@
 package com.lazar.adventofcode.day03;
 
-public class Day03Part1 {
+import com.lazar.adventofcode.core.App;
+
+public class Day03Part1 implements App {
+	@Override
+	public void run() throws Exception {
+
+	}
 }
