@@ -2,6 +2,7 @@ package com.lazar.adventofcode.util;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.List;
 
 public class Util {
 	public static File loadFileFromResources(String fileName) throws FileNotFoundException {
@@ -11,5 +12,13 @@ public class Util {
 			return new File(url.getFile());
 		}
 		throw new FileNotFoundException("File not found: " + fileName);
+	}
+	public static void printTwoDimensionalArray(String[][] array) {
+		for (String[] strings : array) {
+			for (String string : strings) {
+				System.out.print(string);
+			}
+			System.out.println();
+		}
 	}
 }
