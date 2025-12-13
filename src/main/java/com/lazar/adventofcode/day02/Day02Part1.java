@@ -2,9 +2,6 @@ package com.lazar.adventofcode.day02;
 
 import com.lazar.adventofcode.core.App;
 import com.lazar.adventofcode.util.Util;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -32,7 +29,7 @@ public class Day02Part1 implements App {
 			String[] range = idRange.split("-");
 			long lowerId = Long.parseLong(range[0]);
 			long upperId = Long.parseLong(range[1]);
-			invalidIdList.addAll(findRepeatedKTimes(lowerId, upperId, 2));
+			invalidIdList.addAll(findRepeated(lowerId, upperId));
 		}
 		for(Long id: invalidIdList){
 			sum += id;
@@ -40,11 +37,11 @@ public class Day02Part1 implements App {
 		System.out.println("Sum: " + sum);
 	}
 
-	public List<Long> findRepeatedKTimes(long lower, long upper, int k) {
+	public List<Long> findRepeated(long lower, long upper) {
 		List<Long> result = new ArrayList<>();
 
 		for (long n = lower; n <= upper; n++) {
-			if (isRepeatedKTimes(n, k)) {
+			if (isRepeatedKTimes(n, 2)) {
 				result.add(n);
 			}
 		}

@@ -16,7 +16,7 @@ import com.lazar.adventofcode.day12.*;
 
 public class Main {
 	public static void main(String[] args) throws Exception {
-		App app = new Day02Part1();
+		App app = new Day03Part1();
 		app.run();
 	}
 }
