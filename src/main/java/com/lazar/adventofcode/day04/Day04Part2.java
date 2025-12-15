@@ -49,7 +49,7 @@ public class Day04Part2 implements App {
 			}
 		}
 		while(!accessible.isEmpty());
-		Util.printTwoDimensionalArray(shelf);
+		Util.printMatrix(shelf);
 		return removed;
 	}
 	private List<Coord> findAccessible(String[][] shelf){

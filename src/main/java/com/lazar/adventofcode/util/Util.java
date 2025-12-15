@@ -13,10 +13,11 @@ public class Util {
 		}
 		throw new FileNotFoundException("File not found: " + fileName);
 	}
-	public static void printTwoDimensionalArray(String[][] array) {
+	public static void printMatrix(String[][] array) {
 		for (String[] strings : array) {
 			for (String string : strings) {
 				System.out.print(string);
+				System.out.print(" ");
 			}
 			System.out.println();
 		}
