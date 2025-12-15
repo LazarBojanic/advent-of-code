@@ -12,9 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Day04Part2 implements App {
-	File file;
-	String[][] shelf;
-	List<String> lines;
+	private File file;
+	private String[][] shelf;
+	private List<String> lines;
 
 	@Override
 	public void run() throws Exception {

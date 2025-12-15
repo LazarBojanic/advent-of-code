@@ -8,9 +8,9 @@ import java.nio.file.Files;
 import java.util.List;
 
 public class Day04Part1 implements App {
-	File file;
-	String[][] shelf;
-	List<String> lines;
+	private File file;
+	private String[][] shelf;
+	private List<String> lines;
 
 	@Override
 	public void run() throws Exception {

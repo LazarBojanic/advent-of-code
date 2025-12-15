@@ -25,7 +25,7 @@ public class Day05Part1 implements App {
 	private List<String> lines;
 	private List<Range> rangeList;
 	private List<Long> idList;
-	Set<Long> validIdSet = new HashSet<>();
+	private Set<Long> validIdSet = new HashSet<>();
 
 	@Override
 	public void run() throws Exception {
