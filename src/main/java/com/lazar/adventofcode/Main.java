@@ -34,26 +34,21 @@ public class Main {
 
 		TREE_TEMPLATE = generateTree(TREE_HEIGHT);
 
-		// Clear screen
 		terminal.writer().print("\u001B[2J");
 		terminal.flush();
 
-		// Determine if terminal supports ANSI sequences
 		boolean supportsAnsi = !terminal.getType().equals("dumb");
 
-		// Position cursor for input
 		int inputStartLine = TREE_HEIGHT + 3;
 		terminal.writer().print(String.format("\u001B[%d;0H", inputStartLine));
 		terminal.flush();
 
-		// Start tree animation if supported
 		Thread anim = null;
 		if (supportsAnsi) {
 			anim = new Thread(() -> animateTree(terminal, rand));
 			anim.setDaemon(true);
 			anim.start();
 		} else {
-			// Print static tree for non-ANSI terminals
 			for (String line : TREE_TEMPLATE) {
 				terminal.writer().println(colorize(line, rand));
 			}
@@ -94,7 +89,7 @@ public class Main {
 					terminal.writer().println("\n❌ Error running class: " + e.getMessage());
 					terminal.flush();
 				}
-				break; // exit after one run
+				break;
 			}
 		} catch (UserInterruptException e) {
 			terminal.writer().println("\n⏹ Program interrupted. Exiting...");
@@ -103,7 +98,7 @@ public class Main {
 			running.set(false);
 			if (anim != null) anim.interrupt();
 			Thread.sleep(50);
-			terminal.writer().print("\u001B[?25h"); // ensure cursor visible
+			terminal.writer().print("\u001B[?25h");
 			terminal.flush();
 			terminal.close();
 		}
@@ -155,23 +150,20 @@ public class Main {
 
 	private static void animateTree(Terminal terminal, Random rand) {
 		try {
-			terminal.writer().print("\u001B[?25l"); // hide cursor
+			terminal.writer().print("\u001B[?25l");
 			terminal.flush();
 
 			while (running.get()) {
 				Thread.sleep(300);
 
-				// Save cursor (input line)
 				terminal.writer().print("\u001B[s");
 
-				// Draw tree at top
 				for (int i = 0; i < TREE_TEMPLATE.length; i++) {
 					terminal.writer().print(String.format("\u001B[%d;0H", i + 1));
-					terminal.writer().print("\u001B[K"); // clear line
+					terminal.writer().print("\u001B[K");
 					terminal.writer().println(colorize(TREE_TEMPLATE[i], rand));
 				}
 
-				// Restore cursor for input
 				terminal.writer().print("\u001B[u");
 				terminal.flush();
 			}
@@ -184,11 +176,10 @@ public class Main {
 		for (int i = 0; i < height; i++) {
 			int stars = i * 2 + 1;
 			int padding = (width - stars) / 2;
-			StringBuilder sb = new StringBuilder();
-			sb.append(" ".repeat(Math.max(0, padding)));
-			sb.append("*".repeat(Math.max(0, stars)));
-			sb.append(" ".repeat(Math.max(0, padding)));
-			tree[i] = sb.toString();
+			String str = " ".repeat(Math.max(0, padding)) +
+				"*".repeat(Math.max(0, stars)) +
+				" ".repeat(Math.max(0, padding));
+			tree[i] = str;
 		}
 		String trunk = " ".repeat((width - 3) / 2) + "|||" + " ".repeat((width - 3) / 2);
 		tree[height] = trunk;
