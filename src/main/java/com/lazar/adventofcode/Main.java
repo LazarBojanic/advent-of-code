@@ -37,7 +37,7 @@ public class Main {
 		terminal.writer().print("\u001B[2J");
 		terminal.flush();
 
-		boolean supportsAnsi = !terminal.getType().equals("dumb");
+		boolean supportsAnsi = !terminal.getType().contains("dumb");
 
 		int inputStartLine = TREE_HEIGHT + 3;
 		terminal.writer().print(String.format("\u001B[%d;0H", inputStartLine));
@@ -48,7 +48,8 @@ public class Main {
 			anim = new Thread(() -> animateTree(terminal, rand));
 			anim.setDaemon(true);
 			anim.start();
-		} else {
+		}
+		else {
 			for (String line : TREE_TEMPLATE) {
 				terminal.writer().println(colorize(line, rand));
 			}
@@ -82,19 +83,23 @@ public class Main {
 					app.run();
 					terminal.writer().println("\n✅ Done!");
 					terminal.flush();
-				} catch (ClassNotFoundException e) {
+				}
+				catch (ClassNotFoundException e) {
 					terminal.writer().println("\n❌ Class not found: " + className);
 					terminal.flush();
-				} catch (Exception e) {
+				}
+				catch (Exception e) {
 					terminal.writer().println("\n❌ Error running class: " + e.getMessage());
 					terminal.flush();
 				}
 				break;
 			}
-		} catch (UserInterruptException e) {
+		}
+		catch (UserInterruptException e) {
 			terminal.writer().println("\n⏹ Program interrupted. Exiting...");
 			terminal.flush();
-		} finally {
+		}
+		finally {
 			running.set(false);
 			if (anim != null) anim.interrupt();
 			Thread.sleep(50);
@@ -112,10 +117,12 @@ public class Main {
 				int value = Integer.parseInt(input.trim());
 				if (value < min || value > max) {
 					System.out.println(RED + "⚠️  Value must be between " + min + " and " + max + RESET);
-				} else {
+				}
+				else {
 					return value;
 				}
-			} catch (NumberFormatException e) {
+			}
+			catch (NumberFormatException e) {
 				System.out.println(RED + "⚠️  Please enter a valid number." + RESET);
 			}
 		}
@@ -128,12 +135,15 @@ public class Main {
 				if (rand.nextInt(6) == 0) {
 					String color = ORNAMENT_COLORS[rand.nextInt(ORNAMENT_COLORS.length)];
 					sb.append(color).append('o').append(RESET);
-				} else {
+				}
+				else {
 					sb.append(GREEN).append('*').append(RESET);
 				}
-			} else if (c == '|') {
+			}
+			else if (c == '|') {
 				sb.append(YELLOW).append('|').append(RESET);
-			} else {
+			}
+			else {
 				sb.append(c);
 			}
 		}
@@ -143,7 +153,8 @@ public class Main {
 	private static String safeReadInput(LineReader reader, String prompt) {
 		try {
 			return reader.readLine(prompt);
-		} catch (UserInterruptException e) {
+		}
+		catch (UserInterruptException e) {
 			return null;
 		}
 	}
@@ -167,7 +178,9 @@ public class Main {
 				terminal.writer().print("\u001B[u");
 				terminal.flush();
 			}
-		} catch (InterruptedException ignored) {}
+		}
+		catch (InterruptedException ignored) {
+		}
 	}
 
 	private static String[] generateTree(int height) {
