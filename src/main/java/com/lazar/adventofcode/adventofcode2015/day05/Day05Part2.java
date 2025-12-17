@@ -20,41 +20,49 @@ public class Day05Part2 implements App {
 
 	private List<String> findNiceStrings(List<String> lines) {
 		List<String> niceStrings = new ArrayList<>();
+
 		for (String line : lines) {
-			boolean niceString;
 			boolean rule1 = false;
 			boolean rule2 = false;
-			Map<String, Integer> map = new HashMap<>();
+
+			Map<String, Integer> pairOccurrences = new HashMap<>();
+
 			for (int i = 0; i < line.length(); i++) {
 				Character prev;
 				Character current = line.charAt(i);
 				Character next;
+
 				if (i > 0) {
 					prev = line.charAt(i - 1);
-					if(i % 2 == 1) {
-						String pair = "" + prev + current;
+					String pair = "" + prev + current;
 
+					if (pairOccurrences.containsKey(pair)) {
+						int firstIndex = pairOccurrences.get(pair);
+						if (i - 1 - firstIndex >= 2) {
+							rule1 = true;
+						}
 					}
-					if(i < line.length() - 1) {
+					else {
+						pairOccurrences.put(pair, i - 1);
+					}
+
+					if (i < line.length() - 1) {
 						next = line.charAt(i + 1);
-						if(prev.equals(next)) {
+						if (prev.equals(next)) {
 							rule2 = true;
 						}
 					}
 				}
 			}
-			for(Map.Entry<String, Integer> pair : map.entrySet()) {
-				if(pair.getValue() > 1) {
-					rule1 = true;
-					break;
-				}
-			}
-			niceString = rule1 && rule2;
+
+			boolean niceString = rule1 && rule2;
 			System.out.println(line + ": " + niceString);
-			if(niceString) {
+
+			if (niceString) {
 				niceStrings.add(line);
 			}
 		}
+
 		return niceStrings;
 	}
 }
