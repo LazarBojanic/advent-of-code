@@ -17,7 +17,7 @@ public class Day01Part1 implements App {
 		System.out.println(findFuelSum(lines));
 	}
 	private int getFuelForModule(int mass){
-		return (int)((float)mass / 3) - 2;
+		return mass / 3 - 2;
 	}
 	private int findFuelSum(List<String> lines){
 		int sum = 0;
