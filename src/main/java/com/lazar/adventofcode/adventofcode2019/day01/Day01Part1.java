@@ -1,6 +1,7 @@
 package com.lazar.adventofcode.adventofcode2019.day01;
 
 import com.lazar.adventofcode.core.App;
+import com.lazar.adventofcode.util.Timer;
 import com.lazar.adventofcode.util.Util;
 
 import java.io.File;
