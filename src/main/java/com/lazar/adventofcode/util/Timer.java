@@ -1,7 +1,5 @@
 package com.lazar.adventofcode.util;
 
-import java.util.concurrent.TimeUnit;
-
 public class Timer {
 	private long startTime;
 	private long endTime;
@@ -19,18 +17,7 @@ public class Timer {
 		return this;
 	}
 
-	public double getElapsedMillis() {
-		long end;
-		if (running) {
-			end = System.nanoTime();
-		}
-		else {
-			end = endTime;
-		}
-		return (end - startTime) / 1_000_000.0;
-	}
-
-	public long getElapsedNanos() {
+	private long elapsedNanos() {
 		long end;
 		if (running) {
 			end = System.nanoTime();
@@ -41,11 +28,20 @@ public class Timer {
 		return end - startTime;
 	}
 
+	public double getElapsedSeconds() {
+		return elapsedNanos() / 1_000_000_000.0;
+	}
+
+	public double getElapsedMilliseconds() {
+		return elapsedNanos() / 1_000_000.0;
+	}
+
+	public long getElapsedNanos() {
+		return elapsedNanos();
+	}
+
 	@Override
 	public String toString() {
-		return String.format("%.3f ms", getElapsedMillis());
-	}
-	public String elapsedTimeString() {
-		return "Elapsed: " + this;
+		return String.format("Elapsed: %.6f s", getElapsedSeconds());
 	}
 }

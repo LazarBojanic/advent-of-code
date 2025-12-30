@@ -36,11 +36,7 @@ public class Day04Part2 implements App {
 	public void run() throws Exception {
 		file = Util.loadFileFromResources("adventofcode2020/day04.txt");
 		lines = Files.readAllLines(file.toPath());
-		Timer timer = new Timer();
-		timer.start();
 		System.out.println(getValidPassports(lines));
-		timer.stop();
-		System.out.println(timer.elapsedTimeString());
 	}
 
 	private List<Passport> loadPassports(List<String> lines) throws NoSuchFieldException, IllegalAccessException {
