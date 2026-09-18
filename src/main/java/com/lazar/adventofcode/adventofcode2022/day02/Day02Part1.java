@@ -14,43 +14,51 @@ public class Day02Part1 implements App {
 		int DRAW = 3;
 		int WIN = 6;
 	}
-	private static final ShapeType SHAPE_ROCK = new ShapeRock();
-	private static final ShapeType SHAPE_PAPER = new ShapePaper();
-	private static final ShapeType SHAPE_SCISSORS = new ShapeScissors();
-	private interface ShapeType{
-	}
-	private static final class ShapeRock implements ShapeType{
-		public final String name = "ROCK";
-		public final int value = 1;
-	}
-	private static final class ShapePaper implements ShapeType{
-		public final String name = "PAPER";
-		public final int value = 2;
-	}
-	private static final class ShapeScissors implements ShapeType{
-		public final String name = "SCISSORS";
-		public final int value = 3;
-	}
-	private class Shape{
-		public String shapeString;
-		public ShapeType shapeType;
-
-		public Shape(String shapeString){
-			setShape(shapeString);
-		}
-		public void setShape(String shapeString){
-			this.shapeString = shapeString;
-			switch (shapeString){
-				case "A", "X" -> {
-					shapeType = SHAPE_ROCK;
-				}
-				case "B", "Y" -> {
-					shapeType = SHAPE_PAPER;
-				}
-				case "C", "Z" -> {
-					shapeType = SHAPE_SCISSORS;
-				}
+	private enum Shape {
+		ROCK(1) {
+			@Override
+			public int playAgainst(Shape opponent) {
+				return switch (opponent) {
+					case ROCK     -> RoundResult.DRAW;
+					case PAPER    -> RoundResult.LOSE;
+					case SCISSORS -> RoundResult.WIN;
+				};
 			}
+		},
+		PAPER(2) {
+			@Override
+			public int playAgainst(Shape opponent) {
+				return switch (opponent) {
+					case ROCK     -> RoundResult.WIN;
+					case PAPER    -> RoundResult.DRAW;
+					case SCISSORS -> RoundResult.LOSE;
+				};
+			}
+		},
+		SCISSORS(3) {
+			@Override
+			public int playAgainst(Shape opponent) {
+				return switch (opponent) {
+					case ROCK     -> RoundResult.LOSE;
+					case PAPER    -> RoundResult.WIN;
+					case SCISSORS -> RoundResult.DRAW;
+				};
+			}
+		};
+
+		public final int value;
+
+		Shape(int value) { this.value = value; }
+
+		public abstract int playAgainst(Shape opponent);
+
+		public static Shape fromString(String str) {
+			return switch (str) {
+				case "A", "X" -> ROCK;
+				case "B", "Y" -> PAPER;
+				case "C", "Z" -> SCISSORS;
+				default -> throw new IllegalArgumentException("Unknown shape: " + str);
+			};
 		}
 	}
 	@Override
@@ -62,42 +70,14 @@ public class Day02Part1 implements App {
 	}
 	private long findTotalScore(List<String> lines){
 		long total = 0;
-		int current = 0;
 		Shape playerShape;
 		Shape opponentShape;
 		String[] parts;
 		for(String line : lines){
 			parts = line.split(" ");
-			playerShape = new Shape(parts[1]);
-			opponentShape = new Shape(parts[0]);
-			if(playerShape.shapeType instanceof ShapeRock playerShapeRock && opponentShape.shapeType instanceof ShapeRock){
-				current = playerShapeRock.value + RoundResult.DRAW;
-			}
-			else if(playerShape.shapeType instanceof ShapeRock playerShapeRock && opponentShape.shapeType instanceof ShapePaper){
-				current = playerShapeRock.value + RoundResult.LOSE;
-			}
-			else if(playerShape.shapeType instanceof ShapeRock playerShapeRock && opponentShape.shapeType instanceof ShapeScissors){
-				current = playerShapeRock.value + RoundResult.WIN;
-			}
-			else if(playerShape.shapeType instanceof ShapePaper playerShapePaper && opponentShape.shapeType instanceof ShapeRock){
-				current = playerShapePaper.value + RoundResult.WIN;
-			}
-			else if(playerShape.shapeType instanceof ShapePaper playerShapePaper && opponentShape.shapeType instanceof ShapePaper){
-				current = playerShapePaper.value + RoundResult.DRAW;
-			}
-			else if(playerShape.shapeType instanceof ShapePaper playerShapePaper && opponentShape.shapeType instanceof ShapeScissors){
-				current = playerShapePaper.value + RoundResult.LOSE;
-			}
-			else if(playerShape.shapeType instanceof ShapeScissors playerShapeScissors && opponentShape.shapeType instanceof ShapeRock){
-				current = playerShapeScissors.value + RoundResult.LOSE;
-			}
-			else if(playerShape.shapeType instanceof ShapeScissors playerShapeScissors && opponentShape.shapeType instanceof ShapePaper){
-				current = playerShapeScissors.value + RoundResult.WIN;
-			}
-			else if(playerShape.shapeType instanceof ShapeScissors playerShapeScissors && opponentShape.shapeType instanceof ShapeScissors){
-				current = playerShapeScissors.value + RoundResult.DRAW;
-			}
-			total += current;
+			playerShape = Shape.fromString(parts[1]);
+			opponentShape = Shape.fromString(parts[0]);
+			total += playerShape.value + playerShape.playAgainst(opponentShape);
 		}
 		return total;
 	}
