@@ -90,7 +90,7 @@ public class Main {
 					terminal.flush();
 				}
 				catch (Exception e) {
-					terminal.writer().println("\n❌ Error running class: " + e.getMessage());
+					terminal.writer().println("\n❌ Error running class: " + Arrays.toString(e.getStackTrace()));
 					terminal.flush();
 				}
 				break;
