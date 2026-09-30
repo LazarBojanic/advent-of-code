@@ -82,15 +82,16 @@ public class Main {
 					terminal.writer().println("\nRunning " + className + "...\n");
 					terminal.flush();
 					app.run();
-					terminal.writer().println("\n✅ Done!");
+					terminal.writer().println("\nDone!");
 					terminal.flush();
 				}
 				catch (ClassNotFoundException e) {
-					terminal.writer().println("\n❌ Class not found: " + className);
+					terminal.writer().println("\nClass not found: " + className);
 					terminal.flush();
 				}
 				catch (Exception e) {
-					terminal.writer().println("\n❌ Error running class: " + Arrays.toString(e.getStackTrace()));
+					terminal.writer().println("\nError running class: " + e.getCause()+ " " + e.getMessage());
+					e.printStackTrace(terminal.writer());
 					terminal.flush();
 				}
 				break;
